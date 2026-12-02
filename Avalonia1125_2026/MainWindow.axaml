@@ -1,0 +1,120 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Avalonia1125_2026.MainWindow"
+        Title="Заголовок"
+        FontSize="30"
+        >
+        <!--FontFamily="Times New Roman"-->
+    <Window.FontFamily>Times New Roman</Window.FontFamily>
+    <Window.Background>
+        <LinearGradientBrush>
+            <LinearGradientBrush.GradientStops>
+                <GradientStop Color="White" Offset="0"/>
+                <GradientStop Color="Blue" Offset=".4"/>
+                <GradientStop Color="Red" Offset=".8"/>
+            </LinearGradientBrush.GradientStops>
+        </LinearGradientBrush>
+    </Window.Background>
+    
+        <!-- StackPanel Компоновщик элементов по вертикали или горизонтали-->
+        <!-- WrapPanel работает как StackPanel но с переносом на следующую строку или столбец-->
+        <!--<WrapPanel Orientation="Horizontal"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center">
+          Padding одно или 4 значения по часовой стрелке
+                это отступ внутри элемента от края до содержимого
+            <Button Background="Red" Padding="30 100 0 200"
+                    Click="ClickButton1">
+                Margin - задается также как Padding
+                    Это отступ до окружающих элементов
+                <Button Content="Кнопка в кнопке"
+                        Margin="30"
+                        Background="GreenYellow"
+                        Click="ClickButton2"/>
+            </Button>
+            
+            <Button Background="Red" Padding="30"
+                    Click="ClickButton1">
+                <Button Content="Кнопка в кнопке"
+                        Margin="30"
+                        Background="GreenYellow"
+                        Click="ClickButton2"/>
+            </Button>
+            
+            <Button Background="Red" Padding="30"
+                    Click="ClickButton1">
+                <Button Content="Кнопка в кнопке"
+                        Margin="30"
+                        Background="GreenYellow"
+                        Click="ClickButton2"/>
+            </Button>
+            
+            <Button Background="Red" Padding="30"
+                    Click="ClickButton1">
+                <Button Content="Кнопка в кнопке"
+                        Margin="30"
+                        Background="GreenYellow"
+                        Click="ClickButton2"/>
+            </Button>
+        </WrapPanel>-->
+        
+        <!--<Canvas>
+            <TextBox Width="200" 
+                     Canvas.Left="200"
+                     Canvas.Top="50"/>
+            
+        </Canvas>-->
+        
+        <!--<DockPanel>
+            <Button DockPanel.Dock="Left">Кнопка слева</Button>
+            <Button DockPanel.Dock="Right">Кнопка справа</Button>
+            <Button DockPanel.Dock="Top">Кнопка вверху</Button>
+            <Button DockPanel.Dock="Bottom">Кнопка внизу</Button>
+            <Button HorizontalAlignment="Center">Кнопка в центре</Button>
+        </DockPanel>-->
+        
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="2*" /> <!--2* - звездочка с множителем - это 2 части из свободного пространства -->
+                <RowDefinition Height="200" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/> <!--* - берется свободное пространство-->
+                <ColumnDefinition Width="*"/> <!--т.к. это уже вторая * - берется половина свободного пространства (и выше тоже)-->
+                <ColumnDefinition Width="Auto"/> <!--Ширина колонки зависит от элементов в колонке-->
+            </Grid.ColumnDefinitions>
+            
+            <Button Content="Кнопка"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    Background="Red"/>
+            
+            <Button Content="Кнопка"
+                    Grid.Column="2"
+                    Grid.Row="2"
+                    Background="Blue"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Opacity="0.3"/>
+            
+            <Button Content="Еще одна кнопка"
+                    Background="Fuchsia"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Grid.Column="1"
+                    Grid.Row="1"
+                    Grid.RowSpan="2"
+                    Opacity="0.3"></Button>
+        </Grid>
+</Window>
