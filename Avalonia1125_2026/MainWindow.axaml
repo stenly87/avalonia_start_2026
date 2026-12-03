@@ -5,11 +5,11 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="Avalonia1125_2026.MainWindow"
         Title="Заголовок"
-        FontSize="30"
-        >
+        FontSize="30">
         <!--FontFamily="Times New Roman"-->
     <Window.FontFamily>Times New Roman</Window.FontFamily>
     <Window.Background>
+        <!--Сложные свойства задаются вложенными тегами-->
         <LinearGradientBrush>
             <LinearGradientBrush.GradientStops>
                 <GradientStop Color="White" Offset="0"/>
@@ -61,13 +61,13 @@
             </Button>
         </WrapPanel>-->
         
+        <!--Canvas используется для позиционирования элементов через отступы от краев Canvas-->
         <!--<Canvas>
             <TextBox Width="200" 
                      Canvas.Left="200"
                      Canvas.Top="50"/>
-            
         </Canvas>-->
-        
+                <!--DockPanel позволяет "прилепить" элементы к указанной стороне-->
         <!--<DockPanel>
             <Button DockPanel.Dock="Left">Кнопка слева</Button>
             <Button DockPanel.Dock="Right">Кнопка справа</Button>
@@ -76,6 +76,7 @@
             <Button HorizontalAlignment="Center">Кнопка в центре</Button>
         </DockPanel>-->
         
+        <!--Сетка позиционирует элементы по ячейкам, образованным от строк и столбцов-->
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="*" />
@@ -88,7 +89,8 @@
                 <ColumnDefinition Width="*"/> <!--т.к. это уже вторая * - берется половина свободного пространства (и выше тоже)-->
                 <ColumnDefinition Width="Auto"/> <!--Ширина колонки зависит от элементов в колонке-->
             </Grid.ColumnDefinitions>
-            
+
+            <!--Элементы в сетке располагаются по ячейкам с помощью указания Grid.Row, Grid.Column, Grid.RowSpan, Grid.ColumnSpan-->
             <Button Content="Кнопка"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch"
@@ -112,9 +114,9 @@
                     VerticalContentAlignment="Center"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch"
-                    Grid.Column="1"
+                    Grid.Column="1"   
                     Grid.Row="1"
                     Grid.RowSpan="2"
-                    Opacity="0.3"></Button>
+                    Opacity="0.3"/>
         </Grid>
 </Window>
