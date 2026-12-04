@@ -5,80 +5,80 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="Avalonia1125_2026.WindowElements"
         Title="WindowElements">
-    <StackPanel>
-        <!--Кнопка-->
-        <Button Content="Самая обыкновенная кнопка"/>
-        <ToggleButton Content="Кнопка-переключатель"/>
-        <ButtonSpinner Spin="OnSpin"
-                       HorizontalAlignment="Center"
-                       VerticalAlignment="Center">
-            Press the spinner
-        </ButtonSpinner>
-        <HyperlinkButton NavigateUri="https://avaloniaui.net"
-                         Content="Visit Avalonia" />
-        <RadioButton GroupName="First Group"
-                     Content="First Option"/>
-        <RadioButton GroupName="First Group"
-                     Content="Second Option"/>
-        <RadioButton IsEnabled="False"
-                     GroupName="First Group"
-                     Content="Third Option"/>
-        
-        <Button Content="Примеры "
-                FontFamily="Tahoma"
-                FontSize="15"
-                FontStyle="Italic"
-                FontStretch="ExtraExpanded"
-                FontWeight="ExtraBlack"
-                Foreground="BlueViolet"
-                Background="Wheat"
-                Opacity="0.9"
-                
-                HorizontalAlignment="Right"
-                VerticalAlignment="Bottom"
-                HorizontalContentAlignment="Center"
-                VerticalContentAlignment="Center"
-                
-                MaxWidth="400"
-                MinWidth="100"
-                MaxHeight="400"
-                MinHeight="100"
-                Margin="0 30 0 30"
-                Padding="30"
-                
-                BorderBrush="Red"
-                BorderThickness="3"
-                CornerRadius="30"
-                
-                x:Name="button1"
-                TabIndex="1"
-                >
-            <Button.RenderTransform>
-                <TransformGroup>
-                    <RotateTransform Angle="10"/>
-                    <ScaleTransform ScaleX=".5"/>
-                </TransformGroup>
-            </Button.RenderTransform>
-        </Button>
-        
-        <ProgressBar Value="5"
-                     Maximum="10"
-                     Minimum="1"
-                     />
-        
-        <Label Content="Элемент внизу зачем-то нужен" />
-        <TextBox 
-                 TextWrapping="Wrap"
-                 MaxLines="10"
-                 AcceptsReturn="True"
-                 PasswordChar="*"
-                 PlaceholderText="Текст, который видно, когда текста нет"
-                 />
-         
-        <TextBlock Text="Надпись внутри элементов"/>
-        <CheckBox Content="Пометить что-то выполненным 1" 
-                  IsChecked="True"/>
-        <CheckBox Content="Пометить что-то выполненным 2" 
-                  IsChecked="True"/>
-    </StackPanel>
+
+    <ScrollViewer>
+        <StackPanel>
+            <!--Кнопка-->
+            <Button Content="Самая обыкновенная кнопка" />
+            <ToggleButton Content="Кнопка-переключатель" />
+            <ButtonSpinner Spin="OnSpin"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center">
+                Press the spinner
+            </ButtonSpinner>
+            <HyperlinkButton NavigateUri="https://avaloniaui.net"
+                             Content="Visit Avalonia" />
+            <RadioButton GroupName="First Group"
+                         Content="First Option" />
+            <RadioButton GroupName="First Group"
+                         Content="Second Option" />
+            <RadioButton IsEnabled="False"
+                         GroupName="First Group"
+                         Content="Third Option" />
+
+            <Button Content="Примеры "
+                    FontFamily="Tahoma"
+                    FontSize="15"
+                    FontStyle="Italic"
+                    FontStretch="ExtraExpanded"
+                    FontWeight="ExtraBlack"
+                    Foreground="BlueViolet"
+                    Background="Wheat"
+                    Opacity="0.9"
+
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+
+                    MaxWidth="400"
+                    MinWidth="100"
+                    MaxHeight="400"
+                    MinHeight="100"
+                    Margin="0 30 0 30"
+                    Padding="30"
+
+                    BorderBrush="Red"
+                    BorderThickness="3"
+                    CornerRadius="30"
+
+                    x:Name="button1"
+                    TabIndex="1">
+                <Button.RenderTransform>
+                    <TransformGroup>
+                        <RotateTransform Angle="10" />
+                        <ScaleTransform ScaleX=".5" />
+                    </TransformGroup>
+                </Button.RenderTransform>
+            </Button>
+
+            <ProgressBar Value="5"
+                         Maximum="10"
+                         Minimum="1" />
+
+            <Label Content="Элемент внизу зачем-то нужен" />
+            <TextBox
+                TextWrapping="Wrap"
+                MaxLines="10"
+                AcceptsReturn="True"
+                PasswordChar="*"
+                PlaceholderText="Текст, который видно, когда текста нет" />
+
+            <TextBlock Text="Надпись внутри элементов" />
+            <CheckBox Content="Пометить что-то выполненным 1"
+                      IsChecked="True" />
+            <CheckBox Content="Пометить что-то выполненным 2"
+                      IsChecked="True" />
+        </StackPanel>
+    </ScrollViewer>
 </Window>

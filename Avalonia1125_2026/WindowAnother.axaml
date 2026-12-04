@@ -1,0 +1,104 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Avalonia1125_2026.WindowAnother"
+        Title="WindowAnother">
+    <TabControl>
+        <TabControl.Items>
+            <TabItem Header="Вкладка 1">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Width="80" 
+                                Height="40"
+                                x:Name="button1" Content="Сюда" Click="suda" />
+                        <Button Width="80" 
+                                Height="40"
+                                x:Name="button2" Content="Туда" Click="tuda"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                    <Rectangle Width="80" 
+                               Height="40"
+                               HorizontalAlignment="Left">
+                        <Rectangle.Fill>
+                            <VisualBrush
+                                TileMode="FlipY"
+                                Opacity="0.5"
+                                Visual="{Binding #button1}">
+                                <VisualBrush.Transform>
+                                    <TransformGroup>
+                                        <SkewTransform AngleY="180"/>
+                                        <TranslateTransform Y="40"/>
+                                    </TransformGroup>
+                                </VisualBrush.Transform>
+                            </VisualBrush>
+                        </Rectangle.Fill>
+                    </Rectangle>
+                        <Rectangle Width="80" 
+                                   Height="40"
+                                   HorizontalAlignment="Left">
+                            <Rectangle.Fill>
+                                <VisualBrush
+                                    TileMode="FlipY"
+                                    Opacity="0.5"
+                                    Visual="{Binding #button2}">
+                                    <VisualBrush.Transform>
+                                        <TransformGroup>
+                                            <SkewTransform AngleY="180"/>
+                                            <TranslateTransform Y="40"/>
+                                        </TransformGroup>
+                                    </VisualBrush.Transform>
+                                </VisualBrush>
+                            </Rectangle.Fill>
+                        </Rectangle>
+                    </StackPanel>
+                    <Carousel x:Name="slides">
+                    <Carousel.PageTransition>
+                        <CompositePageTransition>
+                            <PageSlide Duration="0:00:00.500" 
+                                       Orientation="Horizontal" />
+                        </CompositePageTransition>
+                    </Carousel.PageTransition>
+                    <Carousel.Items>
+                        <Label Content="Здесь могла бы быть ваша реклама 1"/>
+                        <Label Content="Здесь могла бы быть ваша реклама 2"/>
+                        <Label Content="Здесь могла бы быть ваша реклама 3"/>
+                        <Label Content="Здесь могла бы быть ваша реклама 4"/>
+                    </Carousel.Items>
+                </Carousel>
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="Вкладка 2">
+                <StackPanel>
+                    <Expander Header="Тут скрыты важные данные">
+                        <TextBlock Text="ы"/>
+                    </Expander>
+                    <GroupBox Header="Тут несколько элементов">
+                        <StackPanel>
+                            <TextBlock Text="ы"/>
+                            <TextBlock Text="ы"/>
+                        </StackPanel>
+                    </GroupBox>
+                    <Border CornerRadius="15"
+                             BorderBrush="Red"
+                             BorderThickness="2" Padding="30">
+                        <StackPanel>
+                            <TextBlock Text="ы"/>
+                            <TextBlock Text="ы"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="Вкладка 3">
+                <StackPanel>
+                    <Image Source="1.png"
+                           MaxWidth="400"
+                           Height="100"
+                           Stretch="Uniform"
+                           />
+                </StackPanel>
+            </TabItem>
+        </TabControl.Items>
+    </TabControl>
+</Window>

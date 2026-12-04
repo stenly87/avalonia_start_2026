@@ -16,4 +16,9 @@
             <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
         </PackageReference>
     </ItemGroup>
+
+    <ItemGroup>
+      <None Remove="1.png" />
+      <AvaloniaResource Include="1.png" />
+    </ItemGroup>
 </Project>

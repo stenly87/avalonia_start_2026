@@ -1,0 +1,64 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:system="clr-namespace:System;assembly=System.Runtime"
+        xmlns:generic="clr-namespace:System.Collections.Generic;assembly=System.Collections"
+        xmlns:avalonia11252026="clr-namespace:Avalonia1125_2026"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Avalonia1125_2026.WindowLists"
+        x:DataType="avalonia11252026:WindowLists"
+        Title="WindowLists">
+    <Window.Resources>
+        <generic:List x:TypeArguments="system:String" x:Key="dataArray">
+            <system:String>Данные из привязки 1</system:String>
+            <system:String>Данные из привязки 2</system:String>
+            <system:String>Данные из привязки 3</system:String>
+            <system:String>Данные из привязки 4</system:String>
+        </generic:List>
+    </Window.Resources>
+    <Grid 
+        ColumnDefinitions="* * * * *"
+        RowDefinitions="Auto Auto Auto Auto *">
+        
+        <ComboBox SelectedIndex="2">
+            <ComboBoxItem Content="Вариант 1"/>
+            <ComboBoxItem Content="Вариант 2"/>
+            <ComboBoxItem Content="Вариант 3"/>
+        </ComboBox>
+        
+        <ComboBox Grid.Row="1" ItemsSource="{StaticResource dataArray}" />
+        
+        <ListBox Grid.Column="1" Grid.RowSpan="3"
+                 SelectionMode="Multiple"
+                 ItemsSource="{StaticResource dataArray}"
+                 MaxHeight="400"
+                 />
+        
+        <ItemsControl Grid.Column="2" Grid.RowSpan="3"
+                      ItemsSource="{StaticResource dataArray}"/>
+        
+        <ListBox Grid.Column="3" Grid.RowSpan="5"
+                 Grid.ColumnSpan="2"
+                 ItemsSource="{Binding VoskoPlav}">
+            <ListBox.Styles>
+                <Style Selector="ListBoxItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                </Style>
+            </ListBox.Styles>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid  ColumnDefinitions="* *" RowDefinitions="* *" >
+                        <Label Content="{Binding Title}" Foreground="Red" Padding="10"/>
+                        <TextBlock Text="{Binding Radius, StringFormat=Радиус: {0}}" Grid.Column="1"/>
+                        <Label Content="{Binding Width, StringFormat=Ширина: {0}}" Grid.Row="1"/>
+                        <Label Content="{Binding Height, StringFormat=Высота: {0}}" Grid.Row="1" Grid.Column="1"/>
+                    </Grid>                    
+                </DataTemplate>                
+            </ListBox.ItemTemplate>
+        </ListBox>
+        
+        
+        
+    </Grid>
+</Window>
