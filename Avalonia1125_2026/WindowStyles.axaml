@@ -1,0 +1,42 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Avalonia1125_2026.WindowStyles"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        ShowInTaskbar="False"
+        Icon="russia.png"
+        Background="Transparent"
+        Title="Z">
+        <Window.Styles>
+                <Style Selector="Button.test">
+                       <Setter Property="HorizontalAlignment" Value="Stretch"/> 
+                       <Setter Property="Background">
+                               <SolidColorBrush Color="Brown"/>
+                       </Setter>
+                       <Setter Property="HorizontalContentAlignment" Value="Center"/> 
+                       <Setter Property="FontFamily" Value="Comic Sans"/> 
+                       <Setter Property="FontSize" Value="20"/> 
+                       <Setter Property="FontStyle" Value="Oblique"/> 
+                       <Setter Property="Foreground" Value="Aqua"/> 
+                </Style>
+                
+                <Style Selector="Button.test:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="Green" />
+                        <Setter Property="BorderBrush" Value="Black" />
+                        <Setter Property="Foreground" Value="Red" />
+                </Style>
+        </Window.Styles>
+        <StackPanel Orientation="Vertical">
+        <Button IsEnabled="False" Content="Что-нибудь светлое" Classes="test" />
+        <Button Classes="test accent" Content="Что-нибудь синее"/>
+        <Button Classes="test" Content="Что-нибудь красное" Click="Button_OnClick3"/>
+        <Button Classes="test" IsCancel="True" Content="Что-нибудь" Click="Button_OnClick"/>
+        <Button Classes="test" IsDefault="True" Content="Что-нибудь" Click="Button_OnClick2"/>
+        <Button Classes="test" Content="Что-нибудь"/>
+        <Button Classes="test" Content="Что-нибудь"/>
+        <TextBox AcceptsReturn="True"/> <!--AcceptsReturn для многострочного поля-->
+    </StackPanel>
+</Window>
