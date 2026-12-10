@@ -28,6 +28,10 @@
                         <Setter Property="BorderBrush" Value="Black" />
                         <Setter Property="Foreground" Value="Red" />
                 </Style>
+                
+                <Style Selector="Button.warning">
+                        <Setter Property="Background" Value="Orange" />
+                </Style>
         </Window.Styles>
         <StackPanel Orientation="Vertical">
         <Button IsEnabled="False" Content="Что-нибудь светлое" Classes="test" />
@@ -35,8 +39,15 @@
         <Button Classes="test" Content="Что-нибудь красное" Click="Button_OnClick3"/>
         <Button Classes="test" IsCancel="True" Content="Что-нибудь" Click="Button_OnClick"/>
         <Button Classes="test" IsDefault="True" Content="Что-нибудь" Click="Button_OnClick2"/>
-        <Button Classes="test" Content="Что-нибудь"/>
-        <Button Classes="test" Content="Что-нибудь"/>
+        <Button Classes="test warning" Content="Можно указать несколько стилей"/>
+        <Button Classes="test" Content="Стили складываются">
+                <Button.Styles>
+                        <Style Selector="Button.test">
+                                <Setter Property="Margin" Value="15"/> 
+                                <Setter Property="Padding" Value="20"/> 
+                        </Style>
+                </Button.Styles>
+        </Button>
         <TextBox AcceptsReturn="True"/> <!--AcceptsReturn для многострочного поля-->
     </StackPanel>
 </Window>
