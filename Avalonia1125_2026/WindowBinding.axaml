@@ -19,13 +19,15 @@
         <TextBox Text="{Binding SomeText}"
                  x:DataType="avalonia11252026:AnotherBindingClass"
                  x:Name="TextBox"/>
-        <Button Content="Check" Click="Button_OnClick"/>
+        <Button Content="Check" Click="Button_OnClick"
+                />
         <!--Можно поменять источник привязки, но потребуется уточнять DataType
             В данном случае источником выступает DataContext другого элемента-->
         <TextBox Text="{Binding SomeText}"
                  x:DataType="avalonia11252026:AnotherBindingClass"
                  DataContext="{Binding ElementName=TextBox,
                     Path=DataContext}"
+                 LostFocus="CheckText_OnLostFocus"
                  x:Name="checkText"/>
         <!--Можно контролировать режим привязки (двунаправленный/однонаправленный/одноразовый-->
         <TextBox Text="{Binding SomeText, Mode=OneWay, 
@@ -39,3 +41,30 @@
         />
     </StackPanel>
 </Window>
+
+<!--
+MVVM - model - view - viewmodel - разделение интерфейс, данные и обработку этих данных
+Есть слой интерфейса - view
+Есть слой моделей или бизнес-слой - model
+Есть слой с привязками - viewmodel - здесь происходит связывание интерфейса и бизнес-логики
+Дизайнер может работать с view и view-model 
+Бэкэндер может работать с view-model и model
+Дизайнер и Бэкэндер должны договориться о интерфейсе вьюмодели
+Общий план работы приложения:
+интерфейс (view) отправляет данные в view-model, оттуда данные передаются
+в модель, там обрабатываются и выдают результат, который сохраняется в view-model и об
+этом уведомляется интерфейс, который читает значение результата и отображает
+
+Слой model ничего не знает про слой view
+Слой view ничего не знает про слой model
+
+Взаимодействие между view и view-model производится с помощью привязок (Binging)
+При этом можно привязывать как данные, так и поведение (команды)
+
+MVC -  view <> controller <> model - любые сайты, потому что контроллер выдает разные view по каждому запросу
+MVP - model view presenter - windows forms 
+
+Разница между MVC и MVVM: 
+в MVC - контроллер создает View в ответ на запрос
+в MVVM - вьюмодель обновляет View в ответ на запрос 
+-->

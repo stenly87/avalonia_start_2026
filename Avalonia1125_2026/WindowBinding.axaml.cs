@@ -4,6 +4,7 @@ using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Data;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 
@@ -30,6 +31,11 @@ public partial class WindowBinding : Window
     private void Button_OnClick(object? sender, RoutedEventArgs e)
     {
         checkText.Text = SomeText;
+    }
+
+    private void CheckText_OnLostFocus(object? sender, FocusChangedEventArgs e)
+    {
+        
     }
 }
 
