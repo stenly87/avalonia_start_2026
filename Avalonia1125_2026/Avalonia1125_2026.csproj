@@ -5,7 +5,6 @@
         <Nullable>enable</Nullable>
         <ApplicationManifest>app.manifest</ApplicationManifest>
     </PropertyGroup>
-
     <ItemGroup>
         <PackageReference Include="Avalonia" Version="12.2.1"/>
         <PackageReference Include="Avalonia.Desktop" Version="12.2.1"/>
@@ -23,4 +22,6 @@
       <None Remove="russia.png" />
       <AvaloniaResource Include="russia.png" />
     </ItemGroup>
+    
+    
 </Project>

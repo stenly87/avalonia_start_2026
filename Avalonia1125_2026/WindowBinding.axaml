@@ -1,0 +1,41 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:avalonia11252026="clr-namespace:Avalonia1125_2026"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Avalonia1125_2026.WindowBinding"
+        x:DataType="avalonia11252026:WindowBinding"
+        Title="Окошко с привязками">
+    <!--Binding осуществляет привязку к публичным свойствам в объекте,
+        находящемся в ближайшем DataContext относительно привязки
+        x:DataType - указывает тип объекта, находящегося в DataContext
+        мы не можем указать в привязке свойства, которых не существует в этом объекте
+        можно отключить требование DataType c помощью указания AvaloniaUseCompiledBindingsByDefault в файле csproj в значение false
+    -->
+    <StackPanel>
+        <!--Можно поменять источник привязки, но потребуется уточнять DataType
+            В данном случае источник задается элементу из кода-->
+        <TextBox Text="{Binding SomeText}"
+                 x:DataType="avalonia11252026:AnotherBindingClass"
+                 x:Name="TextBox"/>
+        <Button Content="Check" Click="Button_OnClick"/>
+        <!--Можно поменять источник привязки, но потребуется уточнять DataType
+            В данном случае источником выступает DataContext другого элемента-->
+        <TextBox Text="{Binding SomeText}"
+                 x:DataType="avalonia11252026:AnotherBindingClass"
+                 DataContext="{Binding ElementName=TextBox,
+                    Path=DataContext}"
+                 x:Name="checkText"/>
+        <!--Можно контролировать режим привязки (двунаправленный/однонаправленный/одноразовый-->
+        <TextBox Text="{Binding SomeText, Mode=OneWay, 
+                 StringFormat=Доп текст: {0}}" 
+                 />
+        <!-- Привязка позволяет добавить валидацию вводимых данных-->
+        <TextBox Text="{Binding SomeFloat}" 
+                 x:DataType="avalonia11252026:AnotherBindingClass"
+                 DataContext="{Binding ElementName=TextBox,
+             Path=DataContext}"
+        />
+    </StackPanel>
+</Window>
